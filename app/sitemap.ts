@@ -1,26 +1,6 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next";
+import { SITE } from "@/lib/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://kalehub.com'
-  
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/logs`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-  ]
-} 
+  return [{ url: SITE, changeFrequency: "monthly", priority: 1 }];
+}

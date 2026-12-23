@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Github, Linkedin, MessageCircle } from "lucide-react";
+import { resumeLink } from "@/lib/resume";
 
 const socials = [
   { icon: Github,        href: "https://github.com/BraWler66",                label: "GitHub" },
@@ -72,8 +73,7 @@ export default function SocialIcons() {
 
       {/* Resume */}
       <a
-        href="/babar-ali-resume.pdf"
-        download
+        {...resumeLink}
         title="Download Resume"
         style={{
           writingMode: "vertical-rl",

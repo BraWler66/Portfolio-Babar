@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { resumeLink } from "@/lib/resume";
 
 const navItems = [
   { label: "ABOUT", href: "#about" },
@@ -97,8 +98,7 @@ export default function Header() {
             <HoverLink key={item.href} href={item.href}>{item.label}</HoverLink>
           ))}
           <a
-            href="/babar-ali-resume.pdf"
-            download
+            {...resumeLink}
             style={{
               fontSize: 11,
               letterSpacing: 2,
@@ -177,8 +177,7 @@ export default function Header() {
 
             {/* Resume download in menu */}
             <motion.a
-              href="/babar-ali-resume.pdf"
-              download
+              {...resumeLink}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05 + navItems.length * 0.07 }}

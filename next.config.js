@@ -14,6 +14,10 @@ const nextConfig = {
       allowedOrigins: ['kalehub.com'],
     },
   },
+  // Old template pages, replaced by the single-page site
+  async redirects() {
+    return ['/projects', '/logs'].map((source) => ({ source, destination: '/', permanent: false }));
+  },
   poweredByHeader: false,
   compress: true,
   compiler: {

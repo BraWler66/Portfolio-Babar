@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babar Ali | AI Engineer | Resume</title>
+<meta name="author" content="Babar Ali">
+<style>
+  @font-face { font-family: 'Geist'; font-weight: 400; src: url('fonts/Geist-400.ttf'); }
+  @font-face { font-family: 'Geist'; font-weight: 500; src: url('fonts/Geist-500.ttf'); }
+  @font-face { font-family: 'Geist'; font-weight: 600; src: url('fonts/Geist-600.ttf'); }
+  @font-face { font-family: 'Geist'; font-weight: 700; src: url('fonts/Geist-700.ttf'); }
+  @page { size: A4; margin: 0; }
+  :root { --ink:#17131f; --body:#3a3445; --quiet:#6a6377; --accent:#6236c9; --rule:#ddd6ea; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 210mm; height: 297mm; padding: 9.5mm 14mm 9mm; font: 400 8.8pt/1.36 'Geist','Segoe UI',sans-serif;
+         color: var(--body); background: #fff; display: flex; flex-direction: column; justify-content: space-between;
+         font-variant-ligatures: none; }
+  a { color: inherit; text-decoration: none; }
+  strong { font-weight: 600; color: var(--ink); }
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3mm; border-bottom: 1.6pt solid var(--accent); }
+  h1 { font-size: 27pt; line-height: 1; font-weight: 700; letter-spacing: -.035em; color: var(--ink); }
+  .role { margin-top: 2mm; font-size: 11pt; line-height: 1.2; font-weight: 500; color: var(--accent); }
+  .contact { display: grid; grid-template-columns: auto auto; gap: .6mm 7mm; font-size: 8.4pt; color: var(--ink); }
+  .contact > * { display: flex; align-items: center; gap: 1.6mm; }
+  .contact svg { width: 3.1mm; height: 3.1mm; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  h2 { font-size: 10.5pt; line-height: 1.3; font-weight: 600; color: var(--accent); padding-bottom: .9mm; margin-bottom: 1.3mm; border-bottom: .5pt solid var(--rule); }
+  .summary { font-size: 9.1pt; line-height: 1.38; color: var(--ink); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+  h3 { font-size: 9.8pt; line-height: 1.35; font-weight: 600; color: var(--ink); }
+  h3 span { font-weight: 400; color: var(--body); }
+  .when { font-size: 8.4pt; color: var(--quiet); white-space: nowrap; }
+  ul { list-style: none; margin-top: 1mm; }
+  li { position: relative; padding-left: 3.4mm; }
+  li + li { margin-top: .6mm; }
+  li::before { content: ""; position: absolute; left: 0; top: .53em; width: 1.1mm; height: 1.1mm; background: var(--accent); }
+  .entry + .entry { margin-top: 1.7mm; }
+  .skills p + p { margin-top: .3mm; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Babar Ali</h1>
+    <p class="role">AI Engineer</p>
+  </div>
+  <div class="contact">
+    <a href="mailto:babar.ali63101@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>babar.ali63101@gmail.com</a>
+    <a href="https://babar-ali-portfolio.vercel.app"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>babar-ali-portfolio.vercel.app</a>
+    <a href="tel:+923334106539"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+92 333 4106539</a>
+    <a href="https://www.linkedin.com/in/babar1438"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>linkedin.com/in/babar1438</a>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Islamabad, Pakistan</span>
+    <a href="https://github.com/BraWler66"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>github.com/BraWler66</a>
+  </div>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p class="summary">AI engineer who builds large language model (LLM) products end to end: retrieval-augmented generation (RAG), agents and evaluation, plus the APIs, browser extensions and mobile apps people use them through. Background in LLM fine-tuning, natural language processing (NLP), computer vision and reinforcement learning.</p>
+</section>
+
+<section>
+  <h2>Work Experience</h2>
+  <div>
+    <div class="entry">
+      <div class="head"><h3>AI Engineer, <span>Neural Lines, Islamabad</span></h3><p class="when">Jul 2025 – Present</p></div>
+      <ul>
+        <li><strong>Source-cited Q&amp;A platform (RAG).</strong> Rebuilt ingestion for 20+ reference works into page-level chunks, with automated acceptance checks before indexing. Built a citation evaluation tool and answer checks that catch wrong references and misattributed quotes. Python, FastAPI, LangGraph, Pinecone, PostgreSQL.</li>
+        <li><strong>AI fact-checking browser extension.</strong> Lead developer from first commit to release. Checks text, images and screenshots against cited sources, with Google and Apple login and 400+ backend tests. React, TypeScript, Manifest V3, FastAPI.</li>
+        <li><strong>AI assistant for Android and web.</strong> Shipped Android releases with streamed answers, fact-check cards, image input and screen-reader support, and took the interface to 20 languages. Kotlin, Jetpack Compose, React.</li>
+        <li><strong>Travel itinerary engine.</strong> Main contributor to an API that plans multi-city trips from traveller interests, distance and live hotel availability within budget. FastAPI, PostgreSQL/PostGIS, Gemini, Docker, AWS.</li>
+        <li><strong>WhatsApp travel assistant.</strong> Built a multilingual agent with conversation memory, trip lookup by booking code and handoff to human agents, secured with signed webhooks and rate limiting. FastAPI, Gemini, PostgreSQL.</li>
+        <li><strong>Voice receptionist prototype.</strong> Built a real-time speech pipeline that answers from business documents and books appointments only after the caller confirms. Pipecat, WebRTC, Deepgram, Gemini, Cartesia, Next.js.</li>
+        <li><strong>NLP and model work.</strong> Built text classification, entity recognition and sentiment pipelines; fine-tuned LLMs with LoRA/QLoRA and deployed inference services.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div>
+    <div class="entry">
+      <div class="head"><h3>AI-powered VR therapy system, <span>final-year project, team of two</span></h3><p class="when">2025</p></div>
+      <ul>
+        <li>Built a voice pipeline for a Unity VR session and a web dashboard: Whisper transcribes speech, a LoRA fine-tuned Mistral-7B replies, and ElevenLabs speaks the answer. Served with FastAPI and MongoDB, with Mistral quantised to 4-bit.</li>
+        <li>Fine-tuned BERT to tag emotions and behaviours and T5-Large to summarise likely causes, giving a readable explanation behind each recommended relaxation or exposure scene.</li>
+        <li>Trained a multi-scale TextCNN to score session feedback from 0 to 10 (MAE 0.79, R² 0.76 on 312 test samples). In testing, 92.9% of 85 full sessions delivered the VR scene successfully.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="head"><h3>Autonomous driving agent, <span>reinforcement learning, team of two</span></h3><p class="when">2024</p></div>
+      <ul>
+        <li>Built a Deep Q-Network (DQN) agent that steers a car in the CARLA simulator from raw 640×480 camera frames, using an Xception network, experience replay and a separate target network.</li>
+        <li>Designed rewards that penalise collisions and low speed, ran training in a background thread while the car drove, and tracked rewards in TensorBoard. Python, TensorFlow, OpenCV.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="head"><h3>Medical imaging suite, <span>computer vision, team project</span></h3><p class="when">2023 – 2024</p></div>
+      <ul>
+        <li>Applied YOLOv8 to three tasks: COVID-19 classification from chest X-rays, red and white blood cell detection, and breast ultrasound tumour segmentation, all in one Streamlit app.</li>
+        <li>Fine-tuned ResNet50 to grade knee osteoarthritis from X-rays on the five-level Kellgren-Lawrence scale, with stratified splits and confusion-matrix evaluation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><strong>LLMs and agents:</strong> LangGraph, LangChain, LlamaIndex, Pydantic AI, RAG, evaluation, LoRA/QLoRA, prompt engineering</p>
+    <p><strong>Machine learning:</strong> PyTorch, TensorFlow, Hugging Face Transformers, Diffusers, OpenCV, YOLOv8, DQN, PPO</p>
+    <p><strong>Serving and cloud:</strong> FastAPI, Docker, AWS, Nginx, vLLM, Ollama, ONNX, Modal, Replicate, Weights &amp; Biases</p>
+    <p><strong>Languages and data:</strong> Python, TypeScript, Kotlin, C++, SQL, PostgreSQL, PostGIS, Pinecone, SQLite</p>
+    <p><strong>Apps:</strong> React, Next.js, Jetpack Compose, Chrome extensions, REST APIs, Git</p>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="head"><h3>BS Artificial Intelligence, <span>Bahria University, Islamabad</span></h3><p class="when">2022 – 2026</p></div>
+  <ul><li>Final-year project: AI-powered virtual reality therapy for mental health.</li></ul>
+</section>
+</body>
+</html>

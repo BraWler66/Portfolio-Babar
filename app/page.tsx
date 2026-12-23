@@ -1,11 +1,164 @@
-import HeroSection from "@/components/hero-section";
-import PageSections from "@/components/PageSections";
+import Image from "next/image";
+import ContactForm from "@/components/site/ContactForm";
+import ScanCompare from "@/components/site/ScanCompare";
+import TestTrack from "@/components/site/TestTrack";
+import { EMAIL, LINKS, SKILLS, WORK } from "@/lib/profile";
+import { resumeLink } from "@/lib/resume";
+
+const REPOS = "https://github.com/BraWler66";
 
 export default function Home() {
   return (
     <>
-      <HeroSection />
-      <PageSections />
+      <a className="skip" href="#work">Skip to work</a>
+      <div className="hero" id="top">
+        <header className="nav">
+          <a className="nav-name" href="#top">Babar Ali</a>
+          <nav aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+        <section className="hero-body">
+          <div className="hero-text">
+            <h1>I build AI that learns the road.</h1>
+            <p>
+              I’m Babar Ali, an AI engineer in Islamabad. I take LLM products from the model to the app people
+              use. The car is learning to drive right now, in your browser.
+            </p>
+            <div className="hero-actions">
+              <a className="button" {...resumeLink}>Download résumé</a>
+              <a className="button button-line" href="#work">See my work</a>
+            </div>
+          </div>
+          <TestTrack />
+        </section>
+      </div>
+
+      <main>
+        <section className="work" id="work">
+          <div className="work-head">
+            <h2>What I build at Neural Lines</h2>
+            <p>AI Engineer, Islamabad<br />July 2025 to now</p>
+            <p className="quiet">These products are under NDA, so I describe what they do and leave out their names.</p>
+          </div>
+          <ul className="work-list">
+            {WORK.map((w) => (
+              <li key={w.name}>
+                <p className="sign">
+                  <span>{w.from}</span>
+                  <svg viewBox="0 0 24 24" aria-label="becomes" role="img"><path d="M12 3v17M5 13l7 7 7-7" /></svg>
+                  <span>{w.to}</span>
+                </p>
+                <div>
+                  <h3>{w.name}</h3>
+                  <p>{w.text}</p>
+                  <p className="tools">{w.tools}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="projects" id="projects">
+          <h2>Three projects you can look inside</h2>
+
+          <article className="project">
+            <figure>
+              <Image src="/work/therapy-room.webp" alt="The virtual therapy room: an avatar sits behind a desk with a lamp and plant, session timer at 02:00" width={1272} height={580} sizes="(max-width: 1240px) 100vw, 1240px" />
+            </figure>
+            <div className="project-text">
+              <div>
+                <h3>A therapist you talk to in VR</h3>
+                <p className="quiet">Final-year project, team of two, 2025</p>
+              </div>
+              <div>
+                <p>
+                  You speak; Whisper transcribes, a fine-tuned Mistral-7B replies and ElevenLabs gives the avatar its
+                  voice. BERT tags emotions and T5 explains why the system suggests a relaxation or exposure scene.
+                </p>
+                <dl className="facts">
+                  <div><dt>of 85 full test sessions delivered the VR scene</dt><dd>92.9%</dd></div>
+                  <div><dt>mean error on a 0 to 10 feedback score, 312 test samples</dt><dd>0.79</dd></div>
+                </dl>
+                <p className="tools">Unity, FastAPI, MongoDB, Whisper, LoRA, BERT, T5</p>
+              </div>
+            </div>
+          </article>
+
+          <article className="project project-split">
+            <ScanCompare />
+            <div>
+              <h3>Models that read medical scans</h3>
+              <p className="quiet">Computer vision, team project, 2023 to 2024</p>
+              <p>
+                Drag across the scan to see what the model sees. One Streamlit app runs three YOLOv8 models. A separate
+                ResNet50 grades knee arthritis from X-rays on the five-level Kellgren-Lawrence scale.
+              </p>
+              <p className="quiet">Student research, not a diagnostic tool.</p>
+              <p className="tools">YOLOv8, ResNet50, OpenCV, Streamlit</p>
+              <p className="project-links">
+                <a href={`${REPOS}/YOLOv8_Medical_Imaging`}>Scan models on GitHub</a>
+                <a href={`${REPOS}/Knee-Osteoarthritis-Grading-Using-X-ray-Images-ResNet-`}>Knee grading on GitHub</a>
+              </p>
+            </div>
+          </article>
+
+          <article className="project project-split project-flip">
+            <figure>
+              <video src="/work/carla.mp4" poster="/work/carla.webp" width={600} height={326} muted loop playsInline controls preload="none" aria-label="A car driving itself along a road in the CARLA simulator" />
+            </figure>
+            <div>
+              <h3>The bigger version of that little car</h3>
+              <p className="quiet">Reinforcement learning, team of two, 2024</p>
+              <p>
+                The car at the top senses five distances. This one works from raw 640×480 camera frames in the CARLA
+                simulator: a deep Q-network learns to steer, losing points for collisions and for crawling along.
+              </p>
+              <p className="tools">Python, TensorFlow, Xception, OpenCV, CARLA</p>
+              <p className="project-links">
+                <a href={`${REPOS}/Autonomous-Driving-using-Reinforcement-Learning`}>Driving agent on GitHub</a>
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section className="about" id="about">
+          <div className="about-photo">
+            <Image src="/work/babar.webp" alt="Babar Ali" width={1047} height={1184} sizes="(max-width: 900px) 100vw, 560px" />
+          </div>
+          <div className="about-text">
+            <h2>Model, API, app. I like owning all three.</h2>
+            <p>
+              Most of my work sits between a language model and the person using it: finding the right source, checking
+              the answer, and putting it in an extension, a phone app or a chat they already have open.
+            </p>
+            <p>I studied Artificial Intelligence at Bahria University, Islamabad (2022 to 2026).</p>
+            <dl className="skills">
+              {SKILLS.map(([area, list]) => (
+                <div key={area}><dt>{area}</dt><dd>{list}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="contact" id="contact">
+          <div>
+            <h2>Tell me what you’re building</h2>
+            <p className="contact-lead">
+              {EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : "The form comes straight to my inbox. Or find me here:"}
+            </p>
+            <ul>
+              {LINKS.map((l) => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}
+              <li><a {...resumeLink}>Résumé (PDF)</a></li>
+            </ul>
+          </div>
+          <ContactForm />
+        </section>
+      </main>
+      <footer className="foot"><p>© 2026 Babar Ali</p><a href="#top">Back to the track</a></footer>
     </>
   );
 }

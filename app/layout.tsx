@@ -1,33 +1,31 @@
 import type { Metadata, Viewport } from "next";
+import { Overpass } from "next/font/google";
+import { SITE } from "@/lib/profile";
 import "./globals.css";
-import ClientWrapper from "@/components/ClientWrapper";
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
-  themeColor: "#0b080c",
-};
+// Overpass is drawn from Highway Gothic, the lettering on road signs.
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", display: "swap" });
+
+const title = "Babar Ali, AI Engineer";
+const description =
+  "AI engineer in Islamabad building LLM products end to end: retrieval, agents and evaluation, plus the APIs, extensions and mobile apps around them.";
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b4f3a" };
 
 export const metadata: Metadata = {
-  title: "Babar Ali — AI/ML Engineer",
-  description: "AI/ML Engineer specializing in Computer Vision, Deep Learning, LLMs, and Autonomous Systems.",
-  keywords: ["AI Engineer", "ML Engineer", "Computer Vision", "Deep Learning", "LLMs"],
+  metadataBase: new URL(SITE),
+  title,
+  description,
   authors: [{ name: "Babar Ali" }],
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
-  },
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Babar Ali", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning style={{ backgroundColor: "#0b080c", color: "#eae5ec" }}>
-        <ClientWrapper>{children}</ClientWrapper>
-      </body>
+    <html lang="en" className={overpass.variable}>
+      <body>{children}</body>
     </html>
   );
 }
