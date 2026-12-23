@@ -1,10 +1,17 @@
 import Image from "next/image";
+import {
+  Bot, CalendarCheck, BarChart3, FileText, MessageCircle, Radar, Route, ScanLine, ShieldCheck, ShoppingCart, Trash2, Wallet,
+} from "lucide-react";
 import ContactForm from "@/components/site/ContactForm";
 import ScanCompare from "@/components/site/ScanCompare";
 import TestTrack from "@/components/site/TestTrack";
-import { EMAIL, LINKS, SKILLS, WORK } from "@/lib/profile";
+import { BUILDS, EMAIL, LINKS, SKILLS, WORK } from "@/lib/profile";
 import { resumeLink } from "@/lib/resume";
 
+const ICONS: Record<string, typeof Bot> = {
+  file: FileText, chat: Bot, phone: MessageCircle, scan: ScanLine, route: Route, radar: Radar,
+  bin: Trash2, shield: ShieldCheck, calendar: CalendarCheck, wallet: Wallet, cart: ShoppingCart, chart: BarChart3,
+};
 const REPOS = "https://github.com/BraWler66";
 
 export default function Home() {
@@ -23,10 +30,10 @@ export default function Home() {
         </header>
         <section className="hero-body">
           <div className="hero-text">
-            <h1>I build AI that learns the road.</h1>
+            <h1>I build AI products, from the model to the app.</h1>
             <p>
-              I’m Babar Ali, an AI engineer in Islamabad. I take LLM products from the model to the app people
-              use. The car is learning to drive right now, in your browser.
+              I’m Babar Ali, an AI engineer in Islamabad. This little car is AI too: it’s learning to drive right
+              now, in your browser.
             </p>
             <div className="hero-actions">
               <a className="button" {...resumeLink}>Download résumé</a>
@@ -41,22 +48,18 @@ export default function Home() {
         <section className="work" id="work">
           <div className="work-head">
             <h2>What I build at Neural Lines</h2>
-            <p>AI Engineer, Islamabad<br />July 2025 to now</p>
-            <p className="quiet">These products are under NDA, so I describe what they do and leave out their names.</p>
+            <p>AI Engineer, July 2025 to now. The products are under NDA, so here is what they do, without names.</p>
           </div>
-          <ul className="work-list">
+          <ul className="board">
             {WORK.map((w) => (
               <li key={w.name}>
-                <p className="sign">
+                <h3>{w.name}</h3>
+                <p className="board-fact">{w.fact}</p>
+                <p className="board-route">
                   <span>{w.from}</span>
-                  <svg viewBox="0 0 24 24" aria-label="becomes" role="img"><path d="M12 3v17M5 13l7 7 7-7" /></svg>
+                  <svg viewBox="0 0 24 24" aria-label="becomes" role="img"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
                   <span>{w.to}</span>
                 </p>
-                <div>
-                  <h3>{w.name}</h3>
-                  <p>{w.text}</p>
-                  <p className="tools">{w.tools}</p>
-                </div>
               </li>
             ))}
           </ul>
@@ -123,6 +126,24 @@ export default function Home() {
               </p>
             </div>
           </article>
+        </section>
+
+        <section className="builds" id="more">
+          <h2>More things I’ve built</h2>
+          <ul>
+            {BUILDS.map((b) => {
+              const Icon = ICONS[b.icon];
+              return (
+                <li key={b.name}>
+                  <span className="diamond"><Icon aria-hidden="true" /></span>
+                  <h3>{b.name}</h3>
+                  <p>{b.text}</p>
+                  <p className="tools">{b.tools}</p>
+                  {b.repo && <a href={`${REPOS}/${b.repo}`} aria-label={`${b.name} code on GitHub`}>Code on GitHub</a>}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section className="about" id="about">
