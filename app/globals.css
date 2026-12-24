@@ -104,6 +104,11 @@ p { text-wrap: pretty; max-width: 60ch; }
 .projects { background: var(--asphalt); color: var(--white); padding: var(--gap) var(--side); display: grid; gap: clamp(72px, 9vw, 130px); }
 .projects .quiet { color: #b6c1bc; }
 .projects h2 { max-width: 14ch; margin-bottom: calc(var(--gap) * -.2); }
+/* A dashed lane line between projects */
+.project + .project {
+  padding-top: clamp(72px, 9vw, 130px);
+  background: repeating-linear-gradient(90deg, var(--yellow) 0 36px, transparent 36px 64px) top left / 100% 4px no-repeat;
+}
 .project img, .project video { width: 100%; }
 .project figure > * { border-radius: 12px; background: #000; }
 .project-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(24px, 5vw, 80px); margin-top: 32px; }
