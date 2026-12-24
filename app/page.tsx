@@ -5,6 +5,7 @@ import {
 import ContactForm from "@/components/site/ContactForm";
 import LoopVideo from "@/components/site/LoopVideo";
 import ScanCompare from "@/components/site/ScanCompare";
+import Signature from "@/components/site/Signature";
 import TestTrack from "@/components/site/TestTrack";
 import { BUILDS, EMAIL, LINKS, PLACES, SKILLS, WORK } from "@/lib/profile";
 import { resumeLink } from "@/lib/resume";
@@ -21,7 +22,7 @@ export default function Home() {
       <a className="skip" href="#work">Skip to work</a>
       <div className="hero" id="top">
         <header className="nav">
-          <a className="nav-name" href="#top">Babar Ali</a>
+          <a className="nav-name" href="#top" aria-label="Babar Ali, back to top"><Signature /></a>
           <nav aria-label="Main">
             <a href="#work">Work</a>
             <a href="#projects">Projects</a>
