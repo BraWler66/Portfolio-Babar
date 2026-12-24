@@ -3,6 +3,7 @@ import {
   Bot, CalendarCheck, BarChart3, FileText, MessageCircle, Radar, Route, ScanLine, ShieldCheck, ShoppingCart, Trash2, Wallet,
 } from "lucide-react";
 import ContactForm from "@/components/site/ContactForm";
+import LoopVideo from "@/components/site/LoopVideo";
 import ScanCompare from "@/components/site/ScanCompare";
 import TestTrack from "@/components/site/TestTrack";
 import { BUILDS, EMAIL, LINKS, PLACES, SKILLS, WORK } from "@/lib/profile";
@@ -70,9 +71,9 @@ export default function Home() {
 
           <article className="project">
             <figure>
-              <video src="/work/vr.mp4" poster="/work/vr-room.webp" width={1280} height={720} playsInline controls preload="none" aria-label="The Lumora launch video, 57 seconds: the guide listens, visits a shore, a lake and a forest, then shows the models behind it">
+              <LoopVideo src="/work/vr.mp4" poster="/work/vr-room.webp" width={1280} height={720} aria-label="The Lumora launch video, 57 seconds: the guide listens, visits a shore, a lake and a forest, then shows the models behind it">
                 <track kind="captions" src="/work/vr.vtt" srcLang="en" label="English" />
-              </video>
+              </LoopVideo>
             </figure>
             <div className="project-text">
               <div>
@@ -125,7 +126,7 @@ export default function Home() {
 
           <article className="project project-split project-flip">
             <figure>
-              <video src="/work/carla.mp4" poster="/work/carla.webp" width={600} height={326} muted loop playsInline controls preload="none" aria-label="A car driving itself along a road in the CARLA simulator" />
+              <LoopVideo src="/work/carla.mp4" poster="/work/carla.webp" width={600} height={326} aria-label="A car driving itself along a road in the CARLA simulator" />
             </figure>
             <div>
               <h3>The bigger version of that little car</h3>
