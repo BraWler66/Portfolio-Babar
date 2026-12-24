@@ -5,7 +5,7 @@ import {
 import ContactForm from "@/components/site/ContactForm";
 import ScanCompare from "@/components/site/ScanCompare";
 import TestTrack from "@/components/site/TestTrack";
-import { BUILDS, EMAIL, LINKS, SKILLS, WORK } from "@/lib/profile";
+import { BUILDS, EMAIL, LINKS, PLACES, SKILLS, WORK } from "@/lib/profile";
 import { resumeLink } from "@/lib/resume";
 
 const ICONS: Record<string, typeof Bot> = {
@@ -70,25 +70,39 @@ export default function Home() {
 
           <article className="project">
             <figure>
-              <Image src="/work/therapy-room.webp" alt="The virtual therapy room: an avatar sits behind a desk with a lamp and plant, session timer at 02:00" width={1272} height={580} sizes="(max-width: 1240px) 100vw, 1240px" />
+              <video src="/work/vr.mp4" poster="/work/vr-room.webp" width={1280} height={720} playsInline controls preload="none" aria-label="The Lumora launch video, 57 seconds: the guide listens, visits a shore, a lake and a forest, then shows the models behind it">
+                <track kind="captions" src="/work/vr.vtt" srcLang="en" label="English" />
+              </video>
             </figure>
             <div className="project-text">
               <div>
-                <h3>A therapist you talk to in VR</h3>
-                <p className="quiet">Final-year project, team of two, 2025</p>
+                <h3>Lumora, an AI guide you talk to in VR</h3>
+                <p className="quiet">Final-year project, team of two, 2025 to 2026</p>
               </div>
               <div>
                 <p>
-                  You speak; Whisper transcribes, a fine-tuned Mistral-7B replies and ElevenLabs gives the avatar its
-                  voice. BERT tags emotions and T5 explains why the system suggests a relaxation or exposure scene.
+                  You sit down in a house by the sea and say what is on your mind. Whisper hears you, a fine-tuned
+                  Mistral 7B replies, BERT names the feeling and T5 looks for the cause. That decides which of three
+                  places you visit.
                 </p>
                 <dl className="facts">
-                  <div><dt>of 85 full test sessions delivered the VR scene</dt><dd>92.9%</dd></div>
+                  <div><dt>AI models that run on a single PC, no cloud AI needed</dt><dd>6</dd></div>
+                  <div><dt>emotion and topic tags the BERT model was fine-tuned on</dt><dd>55</dd></div>
                   <div><dt>mean error on a 0 to 10 feedback score, 312 test samples</dt><dd>0.79</dd></div>
                 </dl>
-                <p className="tools">Unity, FastAPI, MongoDB, Whisper, LoRA, BERT, T5</p>
+                <p className="tools">Unity, Meta Quest 3, FastAPI, Whisper, LoRA, BERT, T5, Kokoro</p>
               </div>
             </div>
+            <ul className="places">
+              {PLACES.map(({ image, name, text }) => (
+                <li key={image}>
+                  <Image src={`/work/${image}.webp`} alt="" width={900} height={506} sizes="(max-width: 700px) 100vw, 400px" />
+                  <h4>{name}</h4>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="quiet project-note">Research prototype, not a medical device.</p>
           </article>
 
           <article className="project project-split">

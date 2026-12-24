@@ -120,6 +120,12 @@ p { text-wrap: pretty; max-width: 60ch; }
 .facts dd { font-size: 2.6rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
 .facts dt { font-size: 1rem; line-height: 1.4; color: #dbe2de; }
 
+.places { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 24px; }
+.places img { height: auto; border-radius: 12px; }
+.places h4 { font-size: 1.25rem; margin-top: 14px; }
+.places p { color: #dbe2de; }
+.project-note { margin-top: 28px; }
+
 .scan-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .scan-tabs button { min-height: 44px; padding: 3px 16px 0; border-radius: 8px; border: 1.5px solid #6b777a; background: none; font-weight: 600; }
 .scan-tabs button[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }

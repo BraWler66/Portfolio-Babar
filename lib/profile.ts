@@ -43,3 +43,10 @@ export const BUILDS: Build[] = [
   { icon: "cart", name: "Shop catalogue crawler", text: "Collects product listings, reworks them and publishes to WooCommerce.", tools: "Scrapy, Selenium, WordPress API" },
   { icon: "chart", name: "Data dashboards", text: "Interactive business dashboards with drill-downs and KPIs.", tools: "Power BI, Pandas, Plotly" },
 ];
+
+/** The three places in the VR project. Pictures come from the app itself. */
+export const PLACES = [
+  { image: 'vr-shore', name: 'The shore', text: 'Breathe with the sea while the sun comes up.' },
+  { image: 'vr-lake', name: 'The lake of stars', text: 'Rest your eyes on one star under a galaxy.' },
+  { image: 'vr-forest', name: 'The forest stream', text: 'Lay a heavy thought on a leaf and let it go.' },
+];
